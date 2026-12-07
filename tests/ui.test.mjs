@@ -216,6 +216,11 @@ check(document.body.textContent.includes('Passport') && document.body.textConten
 await visit('/admin/support');
 check(document.body.textContent.includes('On it') && document.body.textContent.includes('Please help') && document.body.textContent.includes('Close ticket'), 'admin: support thread');
 await mount(U.super);
+await visit('/admin');
+check([...document.querySelectorAll('.sidebar-bottom button')].some((b) => b.textContent.includes('Log out')), 'super: Log out button pinned in the sidebar');
+await act(async () => { document.querySelector('.shell-main .profile-trigger')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+await settle();
+check((document.querySelector('.dropdown-panel')?.textContent || '').includes('Log out'), 'super: Log out in the profile menu at the top right');
 await visit('/super/health');
 check(document.body.textContent.includes('Operational') && document.body.textContent.includes('Mentor documents'), 'super: health checks and storage');
 await visit('/super/admins');
