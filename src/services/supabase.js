@@ -2,8 +2,9 @@
 // Configure it with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local (see .env.example).
 import { createClient } from '@supabase/supabase-js';
 
-export const supabaseUrl = import.meta.env?.VITE_SUPABASE_URL;
-export const supabaseKey = import.meta.env?.VITE_SUPABASE_ANON_KEY;
+// trim(): a key pasted into GitHub secrets often carries a line break, which breaks the live-updates connection.
+export const supabaseUrl = import.meta.env?.VITE_SUPABASE_URL?.trim();
+export const supabaseKey = import.meta.env?.VITE_SUPABASE_ANON_KEY?.trim();
 
 // PKCE puts the sign-in code in ?code=… instead of the #hash, which the HashRouter needs for routes.
 export const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey, { auth: { flowType: 'pkce' } }) : null;
